@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Pavê Pro - Escalabilidad Automática</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pave-gold': '#F59E0B',
+                        'pave-cream': '#FEF3E2',
+                        'pave-brown': '#92400E'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-pave-cream to-orange-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg border-b-4 border-pave-gold">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-pave-brown">🍰 Calculadora Pavê Pro</h1>
+                    <p class="text-gray-600 mt-1">Escalabilidad automática para emprendedores</p>
+                </div>
+                <div class="hidden md:block">
+                    <span class="bg-pave-gold text-white px-4 py-2 rounded-full text-sm font-semibold">
+                        Versión 1.0
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Tabs Navigation -->
+        <div class="bg-white rounded-lg shadow-md mb-8">
+            <div class="flex border-b border-gray-200">
+                <button onclick="showTab('ingredientes')" id="tab-ingredientes" 
+                        class="tab-btn flex-1 py-4 px-6 text-center font-semibold border-b-2 border-pave-gold text-pave-brown bg-orange-50">
+                    📊 Calculadora Principal
+                </button>
+                <button onclick="showTab('costos')" id="tab-costos" 
+                        class="tab-btn flex-1 py-4 px-6 text-center font-semibold border-b-2 border-transparent text-gray-600 hover:text-pave-brown transition-colors">
+                    💰 Costos y Precios
+                </button>
+                <button onclick="showTab('planificador')" id="tab-planificador" 
+                        class="tab-btn flex-1 py-4 px-6 text-center font-semibold border-b-2 border-transparent text-gray-600 hover:text-pave-brown transition-colors">
+                    📅 Planificador Semanal
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab 1: Calculadora Principal -->
+        <div id="ingredientes-tab" class="tab-content">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Input Section -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-2xl font-bold text-pave-brown mb-6 flex items-center">
+                        📝 Cantidad a Producir
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Pavê de 8oz (unidades)
+                            </label>
+                            <input type="number" id="cantidad8oz" min="0" value="0" 
+                                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-pave-gold focus:ring-2 focus:ring-pave-gold focus:ring-opacity-20 transition-all"
+                                   placeholder="Ej: 25">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Pavê de 16oz (unidades)
+                            </label>
+                            <input type="number" id="cantidad16oz" min="0" value="0" 
+                                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-pave-gold focus:ring-2 focus:ring-pave-gold focus:ring-opacity-20 transition-all"
+                                   placeholder="Ej: 10">
+                        </div>
+
+                        <div class="bg-pave-cream p-4 rounded-lg border-l-4 border-pave-gold">
+                            <p class="text-sm text-pave-brown">
+                                <strong>💡 Tip:</strong> La calculadora convierte automáticamente las unidades de 16oz a equivalentes de 8oz para calcular los ingredientes correctamente.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-2xl font-bold text-pave-brown mb-6 flex items-center">
+                        🛒 Ingredientes Necesarios
+                    </h2>
+                    
+                    <div id="ingredientes-resultado" class="space-y-3">
+                        <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                            <span class="text-gray-700">Leche (bolsas 900ml):</span>
+                            <span class="font-bold text-pave-brown" id="result-leche">0</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                            <span class="text-gray-700">Crema de leche (ml):</span>
+                            <span class="font-bold text-pave-brown" id="result-crema">0</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                            <span class="text-gray-700">Leche condensada (ml):</span>
+                            <span class="font-bold text-pave-brown" id="result-condensada">0</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                            <span class="text-gray-700">Fécula de maíz (g):</span>
+                            <span class="font-bold text-pave-brown" id="result-fecula">0</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                            <span class="text-gray-700">Yemas de huevo:</span>
+                            <span class="font-bold text-pave-brown" id="result-huevos">0</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                            <span class="text-gray-700">Esencia vainilla (cdas):</span>
+                            <span class="font-bold text-pave-brown" id="result-vainilla">0</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-700">Galletas Ducales (paq.):</span>
+                            <span class="font-bold text-pave-brown" id="result-ducales">0</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 p-4 bg-green-50 rounded-lg border-l-4 border-green-500">
+                        <h3 class="font-semibold text-green-800 mb-2">📋 Lista para Compras:</h3>
+                        <div class="text-sm text-green-700 space-y-1" id="lista-compras">
+                            <!-- Se llena automáticamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Costos y Precios -->
+        <div id="costos-tab" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Configuración de Precios -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-xl font-bold text-pave-brown mb-6">⚙️ Configurar Precios</h2>
+                        
+                        <div class="space-y-4 text-sm">
+                            <h3 class="font-semibold text-gray-800 border-b pb-2">Ingredientes Base:</h3>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Bolsa leche 900ml ($)</label>
+                                <input type="number" id="precio-leche" class="w-full px-3 py-2 border rounded focus:border-pave-gold" value="4500">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Crema leche 200ml ($)</label>
+                                <input type="number" id="precio-crema" class="w-full px-3 py-2 border rounded focus:border-pave-gold" value="3000">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Leche condensada 397g ($)</label>
+                                <input type="number" id="precio-condensada" class="w-full px-3 py-2 border rounded focus:border-pave-gold" value="3800">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Fécula maíz 90g ($)</label>
+                                <input type="number" id="precio-fecula" class="w-full px-3 py-2 border rounded focus:border-pave-gold" value="2500">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Huevo unidad ($)</label>
+                                <input type="number" id="precio-huevo" class="w-full px-3 py-2 border rounded focus:border-pave-gold" value="750">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Galletas Ducales paq ($)</label>
+                                <input type="number" id="precio-ducales" class="w-full px-3 py-2 border rounded focus:border-pave-gold" value="4000">
+                            </div>
+
+                            <h3 class="font-semibold text-gray-800 border-b pb-2 pt-4">Saborizantes:</h3>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Quipitos paquete ($)</label>
+                                <input type="number" id="precio-quipitos" class="w-full px-3 py-2 border rounded focus:border-pave-gold" value="3800">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Oreo grande paq ($)</label>
+                                <input type="number" id="precio-oreo" class="w-full px-3 py-2 border rounded focus:border-pave-gold" value="7500">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Leche Klim 400g ($)</label>
+                                <input type="number" id="precio-klim" class="w-full px-3 py-2 border rounded focus:border-pave-gold" value="8500">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Milo 500g ($)</label>
+                                <input type="number" id="precio-milo" class="w-full px-3 py-2 border rounded focus:border-pave-gold" value="9200">
+                            </div>
+
+                            <h3 class="font-semibold text-gray-800 border-b pb-2 pt-4">Envases:</h3>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Envase 8oz ($)</label>
+                                <input type="number" id="precio-envase8" class="w-full px-3 py-2 border rounded focus:border-pave-gold" value="450">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Envase 16oz ($)</label>
+                                <input type="number" id="precio-envase16" class="w-full px-3 py-2 border rounded focus:border-pave-gold" value="700">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Etiqueta ($)</label>
+                                <input type="number" id="precio-etiqueta" class="w-full px-3 py-2 border rounded focus:border-pave-gold" value="350">
+                            </div>
+
+                            <button onclick="guardarPrecios()" class="w-full bg-pave-gold text-white py-2 px-4 rounded hover:bg-yellow-600 transition-colors mt-4">
+                                💾 Guardar Precios
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculadora de Costos -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-xl font-bold text-pave-brown mb-6">🧮 Calcular Costos por Lote</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Sabor:</label>
+                                <select id="sabor-calculo" class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-pave-gold">
+                                    <option value="quipitos">Quipitos</option>
+                                    <option value="oreo">Oreo</option>
+                                    <option value="klim">Klim</option>
+                                    <option value="milo">Milo + Quipitos</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Cantidad 8oz:</label>
+                                <input type="number" id="calc-8oz" min="0" value="25" class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-pave-gold">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Cantidad 16oz:</label>
+                                <input type="number" id="calc-16oz" min="0" value="0" class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-pave-gold">
+                            </div>
+                        </div>
+
+                        <!-- Resultados -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                                <h3 class="font-semibold text-blue-800 mb-3">💵 Costos</h3>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span>Ingredientes base:</span>
+                                        <span class="font-semibold" id="costo-base">$0</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Saborizante:</span>
+                                        <span class="font-semibold" id="costo-saborizante">$0</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Envases y etiquetas:</span>
+                                        <span class="font-semibold" id="costo-envases">$0</span>
+                                    </div>
+                                    <div class="flex justify-between font-bold border-t pt-2">
+                                        <span>COSTO TOTAL:</span>
+                                        <span class="text-blue-800" id="costo-total">$0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+                                <h3 class="font-semibold text-green-800 mb-3">💰 Ventas Sugeridas</h3>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span>Precio 8oz (60% margen):</span>
+                                        <span class="font-semibold" id="precio-venta-8oz">$0</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Precio 16oz (60% margen):</span>
+                                        <span class="font-semibold" id="precio-venta-16oz">$0</span>
+                                    </div>
+                                    <div class="flex justify-between font-bold border-t pt-2">
+                                        <span>INGRESOS TOTALES:</span>
+                                        <span class="text-green-800" id="ingresos-totales">$0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-500">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                                <div>
+                                    <div class="text-2xl font-bold text-yellow-800" id="ganancia-total">$0</div>
+                                    <div class="text-sm text-yellow-600">Ganancia Total</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold text-yellow-800" id="margen-porcentaje">0%</div>
+                                    <div class="text-sm text-yellow-600">Margen de Ganancia</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold text-yellow-800" id="unidades-totales">0</div>
+                                    <div class="text-sm text-yellow-600">Unidades Totales</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Planificador Semanal -->
+        <div id="planificador-tab" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-pave-brown mb-6">📅 Planificador Semanal</h2>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border border-gray-300">
+                        <thead>
+                            <tr class="bg-pave-gold text-white">
+                                <th class="border border-gray-300 px-4 py-3 text-left">Sabor</th>
+                                <th class="border border-gray-300 px-4 py-3 text-center">Lunes</th>
+                                <th class="border border-gray-300 px-4 py-3 text-center">Martes</th>
+                                <th class="border border-gray-300 px-4 py-3 text-center">Miércoles</th>
+                                <th class="border border-gray-300 px-4 py-3 text-center">Jueves</th>
+                                <th class="border border-gray-300 px-4 py-3 text-center">Viernes</th>
+                                <th class="border border-gray-300 px-4 py-3 text-center">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="border border-gray-300 px-4 py-3 font-semibold bg-orange-50">Quipitos</td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="quipitos" data-dia="lunes"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="quipitos" data-dia="martes"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="quipitos" data-dia="miercoles"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="quipitos" data-dia="jueves"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="quipitos" data-dia="viernes"></td>
+                                <td class="border border-gray-300 px-4 py-3 text-center font-bold" id="total-quipitos">0</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-300 px-4 py-3 font-semibold bg-gray-50">Oreo</td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="oreo" data-dia="lunes"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="oreo" data-dia="martes"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="oreo" data-dia="miercoles"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="oreo" data-dia="jueves"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="oreo" data-dia="viernes"></td>
+                                <td class="border border-gray-300 px-4 py-3 text-center font-bold" id="total-oreo">0</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-300 px-4 py-3 font-semibold bg-blue-50">Klim</td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="klim" data-dia="lunes"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="klim" data-dia="martes"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="klim" data-dia="miercoles"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="klim" data-dia="jueves"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="klim" data-dia="viernes"></td>
+                                <td class="border border-gray-300 px-4 py-3 text-center font-bold" id="total-klim">0</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-300 px-4 py-3 font-semibold bg-yellow-50">Milo + Quipitos</td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="milo" data-dia="lunes"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="milo" data-dia="martes"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="milo" data-dia="miercoles"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="milo" data-dia="jueves"></td>
+                                <td class="border border-gray-300 px-2 py-3"><input type="number" min="0" value="0" class="w-full px-2 py-1 border rounded planificador-input" data-sabor="milo" data-dia="viernes"></td>
+                                <td class="border border-gray-300 px-4 py-3 text-center font-bold" id="total-milo">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+                    <!-- Resumen Semanal -->
+                    <div class="bg-gradient-to-br from-pave-cream to-orange-100 p-6 rounded-lg border-l-4 border-pave-gold">
+                        <h3 class="text-xl font-bold text-pave-brown mb-4">📊 Resumen Semanal</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Total pavê semana:</span>
+                                <span class="font-bold text-pave-brown" id="resumen-total-pavê">0 unidades</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Inversión estimada:</span>
+                                <span class="font-bold text-red-600" id="resumen-inversion">$0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Ingresos proyectados:</span>
+                                <span class="font-bold text-green-600" id="resumen-ingresos">$0</span>
+                            </div>
+                            <div class="flex justify-between text-lg border-t pt-2">
+                                <span class="font-semibold text-gray-800">Ganancia semanal:</span>
+                                <span class="font-bold text-pave-brown" id="resumen-ganancia">$0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Compras Semanal -->
+                    <div class="bg-white p-6 rounded-lg border-l-4 border-green-500 shadow-md">
+                        <h3 class="text-xl font-bold text-green-800 mb-4">🛒 Lista de Compras Semanal</h3>
+                        <div id="lista-compras-semanal" class="space-y-2 text-sm">
+                            <!-- Se genera automáticamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-pave-brown text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-lg font-semibold mb-2">🍰 Calculadora Pavê Pro</p>
+            <p class="text-pave-cream">Herramienta exclusiva para emprendedores de pavê</p>
+            <p class="text-sm text-orange-200 mt-4">© 2025 - Calcula inteligente, crece exponencialmente</p>
+        </div>
+    </footer>
+
+    <script>
+        // Constantes de la receta base (para 25 unidades de 8oz)
+        const RECETA_BASE = {
+            leche: 4, // bolsas de 900ml
+            crema: 800, // ml
+            condensada: 900, // ml
+            fecula: 270, // gramos
+            huevos: 2, // yemas
+            vainilla: 1, // cucharadas
+            ducales: 2 // paquetes
+        };
+
+        const FACTOR_16OZ = 1.8; // Factor de conversión de 16oz a 8oz equivalentes
+
+        // Saborizantes por cada 25 unidades de 8oz
+        const SABORIZANTES = {
+            quipitos: { quipitos: 5 }, // 5 paquetes
+            oreo: { oreo: 3 }, // 3 paquetes grandes
+            klim: { klim: 0.1 }, // fracción del pote de 400g
+            milo: { milo: 0.05, quipitos: 3 } // fracción del Milo + 3 paquetes Quipitos
+        };
+
+        // Precios por defecto (se pueden personalizar)
+        let precios = {
+            leche: 4500,
+            crema: 3000,
+            condensada: 3800,
+            fecula: 2500,
+            huevo: 750,
+            ducales: 4000,
+            quipitos: 3800,
+            oreo: 7500,
+            klim: 8500,
+            milo: 9200,
+            envase8: 450,
+            envase16: 700,
+            etiqueta: 350
+        };
+
+        // Cargar datos guardados
+        function cargarDatos() {
+            const datosGuardados = localStorage.getItem('calculadora_pave_precios');
+            if (datosGuardados) {
+                precios = { ...precios, ...JSON.parse(datosGuardados) };
+                actualizarCamposPrecios();
+            }
+            
+            // Cargar planificador
+            const planificadorGuardado = localStorage.getItem('calculadora_pave_planificador');
+            if (planificadorGuardado) {
+                const datos = JSON.parse(planificadorGuardado);
+                Object.keys(datos).forEach(key => {
+                    const input = document.querySelector(`[data-sabor="${datos[key].sabor}"][data-dia="${datos[key].dia}"]`);
+                    if (input) {
+                        input.value = datos[key].valor;
+                    }
+                });
+                calcularPlanificador();
+            }
+        }
+
+        // Actualizar campos de precios con datos guardados
+        function actualizarCamposPrecios() {
+            document.getElementById('precio-leche').value = precios.leche;
+            document.getElementById('precio-crema').value = precios.crema;
+            document.getElementById('precio-condensada').value = precios.condensada;
+            document.getElementById('precio-fecula').value = precios.fecula;
+            document.getElementById('precio-huevo').value = precios.huevo;
+            document.getElementById('precio-ducales').value = precios.ducales;
+            document.getElementById('precio-quipitos').value = precios.quipitos;
+            document.getElementById('precio-oreo').value = precios.oreo;
+            document.getElementById('precio-klim').value = precios.klim;
+            document.getElementById('precio-milo').value = precios.milo;
+            document.getElementById('precio-envase8').value = precios.envase8;
+            document.getElementById('precio-envase16').value = precios.envase16;
+            document.getElementById('precio-etiqueta').value = precios.etiqueta;
+        }
+
+        // Guardar precios en localStorage
+        function guardarPrecios() {
+            precios = {
+                leche: parseInt(document.getElementById('precio-leche').value),
+                crema: parseInt(document.getElementById('precio-crema').value),
+                condensada: parseInt(document.getElementById('precio-condensada').value),
+                fecula: parseInt(document.getElementById('precio-fecula').value),
+                huevo: parseInt(document.getElementById('precio-huevo').value),
+                ducales: parseInt(document.getElementById('precio-ducales').value),
+                quipitos: parseInt(document.getElementById('precio-quipitos').value),
+                oreo: parseInt(document.getElementById('precio-oreo').value),
+                klim: parseInt(document.getElementById('precio-klim').value),
+                milo: parseInt(document.getElementById('precio-milo').value),
+                envase8: parseInt(document.getElementById('precio-envase8').value),
+                envase16: parseInt(document.getElementById('precio-envase16').value),
+                etiqueta: parseInt(document.getElementById('precio-etiqueta').value)
+            };
+            
+            localStorage.setItem('calculadora_pave_precios', JSON.stringify(precios));
+            
+            // Mostrar mensaje de confirmación
+            const btn = event.target;
+            const textoOriginal = btn.textContent;
+            btn.textContent = '✅ ¡Guardado!';
+            btn.classList.add('bg-green-500');
+            setTimeout(() => {
+                btn.textContent = textoOriginal;
+                btn.classList.remove('bg-green-500');
+            }, 2000);
+            
+            // Recalcular costos si está en esa pestaña
+            calcularCostos();
+        }
+
+        // Función para mostrar pestañas
+        function showTab(tabName) {
+            // Ocultar todas las pestañas
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Quitar estilo activo de todos los botones
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-pave-gold', 'text-pave-brown', 'bg-orange-50');
+                btn.classList.add('border-transparent', 'text-gray-600');
+            });
+            
+            // Mostrar pestaña seleccionada
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+            
+            // Activar botón correspondiente
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.classList.add('border-pave-gold', 'text-pave-brown', 'bg-orange-50');
+            activeBtn.classList.remove('border-transparent', 'text-gray-600');
+        }
+
+        // Calcular ingredientes necesarios
+        function calcularIngredientes() {
+            const cantidad8oz = parseInt(document.getElementById('cantidad8oz').value) || 0;
+            const cantidad16oz = parseInt(document.getElementById('cantidad16oz').value) || 0;
+            
+            // Convertir todo a unidades equivalentes de 8oz
+            const totalUnidades8oz = cantidad8oz + (cantidad16oz * FACTOR_16OZ);
+            
+            // Calcular proporción basada en receta de 25 unidades
+            const factor = totalUnidades8oz / 25;
+            
+            // Calcular ingredientes
+            const ingredientes = {
+                leche: Math.ceil(RECETA_BASE.leche * factor),
+                crema: Math.ceil(RECETA_BASE.crema * factor),
+                condensada: Math.ceil(RECETA_BASE.condensada * factor),
+                fecula: Math.ceil(RECETA_BASE.fecula * factor),
+                huevos: Math.ceil(RECETA_BASE.huevos * factor),
+                vainilla: Math.ceil(RECETA_BASE.vainilla * factor),
+                ducales: Math.ceil(RECETA_BASE.ducales * factor)
+            };
+            
+            // Mostrar resultados
+            document.getElementById('result-leche').textContent = ingredientes.leche;
+            document.getElementById('result-crema').textContent = ingredientes.crema + ' ml';
+            document.getElementById('result-condensada').textContent = ingredientes.condensada + ' ml';
+            document.getElementById('result-fecula').textContent = ingredientes.fecula + ' g';
+            document.getElementById('result-huevos').textContent = ingredientes.huevos;
+            document.getElementById('result-vainilla').textContent = ingredientes.vainilla;
+            document.getElementById('result-ducales').textContent = ingredientes.ducales;
+            
+            // Generar lista de compras
+            generarListaCompras(ingredientes);
+        }
+
+        // Generar lista de compras
+        function generarListaCompras(ingredientes) {
+            const lista = document.getElementById('lista-compras');
+            const cremaEnvases = Math.ceil(ingredientes.crema / 200);
+            const condensadaLatas = Math.ceil(ingredientes.condensada / 397);
+            const feculaCajas = Math.ceil(ingredientes.fecula / 90);
+            const huevosDocenas = Math.ceil(ingredientes.huevos / 12);
+            
+            lista.innerHTML = `
+                <div>📦 ${ingredientes.leche} bolsas de leche (900ml c/u)</div>
+                <div>🥛 ${cremaEnvases} envases de crema de leche (200ml c/u)</div>
+                <div>🍯 ${condensadaLatas} latas de leche condensada (397g c/u)</div>
+                <div>🌽 ${feculaCajas} cajas de fécula de maíz (90g c/u)</div>
+                <div>🥚 ${huevosDocenas} docena(s) de huevos (necesitas ${ingredientes.huevos} yemas)</div>
+                <div>🍰 ${ingredientes.ducales} paquetes de galletas Ducales</div>
+                <div>✨ Revisar esencia de vainilla (${ingredientes.vainilla} cucharadas)</div>
+            `;
+        }
+
+        // Calcular costos y precios
+        function calcularCostos() {
+            const sabor = document.getElementById('sabor-calculo').value;
+            const cantidad8oz = parseInt(document.getElementById('calc-8oz').value) || 0;
+            const cantidad16oz = parseInt(document.getElementById('calc-16oz').value) || 0;
+            
+            const totalUnidades8oz = cantidad8oz + (cantidad16oz * FACTOR_16OZ);
+            const factor = totalUnidades8oz / 25;
+            
+            // Calcular costo de ingredientes base
+            const costoBase = Math.round(
+                (precios.leche * RECETA_BASE.leche * factor) +
+                (precios.crema * Math.ceil(RECETA_BASE.crema * factor / 200)) +
+                (precios.condensada * Math.ceil(RECETA_BASE.condensada * factor / 397)) +
+                (precios.fecula * Math.ceil(RECETA_BASE.fecula * factor / 90)) +
+                (precios.huevo * RECETA_BASE.huevos * factor) +
+                (precios.ducales * RECETA_BASE.ducales * factor) +
+                500 // Esencia de vainilla estimada
+            );
+            
+            // Calcular costo de saborizante
+            let costoSaborizante = 0;
+            const saborizante = SABORIZANTES[sabor];
+            
+            Object.keys(saborizante).forEach(ingrediente => {
+                costoSaborizante += precios[ingrediente] * saborizante[ingrediente] * factor;
+            });
+            costoSaborizante = Math.round(costoSaborizante);
+            
+            // Calcular costo de envases
+            const costoEnvases = (cantidad8oz * (precios.envase8 + precios.etiqueta)) +
+                               (cantidad16oz * (precios.envase16 + precios.etiqueta));
+            
+            const costoTotal = costoBase + costoSaborizante + costoEnvases;
+            
+            // Calcular precios de venta con 60% de margen
+            const precioVenta8oz = Math.round((costoTotal / (cantidad8oz + cantidad16oz)) * 1.6);
+            const precioVenta16oz = Math.round(precioVenta8oz * FACTOR_16OZ);
+            
+            const ingresosTotales = (cantidad8oz * precioVenta8oz) + (cantidad16oz * precioVenta16oz);
+            const gananciTotal = ingresosTotales - costoTotal;
+            const margenPorcentaje = Math.round((gananciTotal / ingresosTotales) * 100);
+            
+            // Mostrar resultados
+            document.getElementById('costo-base').textContent = `${costoBase.toLocaleString()}`;
+            document.getElementById('costo-saborizante').textContent = `${costoSaborizante.toLocaleString()}`;
+            document.getElementById('costo-envases').textContent = `${costoEnvases.toLocaleString()}`;
+            document.getElementById('costo-total').textContent = `${costoTotal.toLocaleString()}`;
+            
+            document.getElementById('precio-venta-8oz').textContent = `${precioVenta8oz.toLocaleString()}`;
+            document.getElementById('precio-venta-16oz').textContent = `${precioVenta16oz.toLocaleString()}`;
+            document.getElementById('ingresos-totales').textContent = `${ingresosTotales.toLocaleString()}`;
+            
+            document.getElementById('ganancia-total').textContent = `${gananciTotal.toLocaleString()}`;
+            document.getElementById('margen-porcentaje').textContent = `${margenPorcentaje}%`;
+            document.getElementById('unidades-totales').textContent = cantidad8oz + cantidad16oz;
+        }
+
+        // Calcular planificador semanal
+        function calcularPlanificador() {
+            const sabores = ['quipitos', 'oreo', 'klim', 'milo'];
+            let totalSemanal = 0;
+            let inversionTotal = 0;
+            let ingresosTotal = 0;
+            
+            // Calcular totales por sabor
+            sabores.forEach(sabor => {
+                let totalSabor = 0;
+                ['lunes', 'martes', 'miercoles', 'jueves', 'viernes'].forEach(dia => {
+                    const input = document.querySelector(`[data-sabor="${sabor}"][data-dia="${dia}"]`);
+                    totalSabor += parseInt(input.value) || 0;
+                });
+                document.getElementById(`total-${sabor}`).textContent = totalSabor;
+                totalSemanal += totalSabor;
+                
+                // Calcular costos aproximados por sabor
+                if (totalSabor > 0) {
+                    const factor = totalSabor / 25;
+                    const costoBaseSabor = Math.round(
+                        (precios.leche * RECETA_BASE.leche * factor) +
+                        (precios.crema * Math.ceil(RECETA_BASE.crema * factor / 200)) +
+                        (precios.condensada * Math.ceil(RECETA_BASE.condensada * factor / 397)) +
+                        (precios.fecula * Math.ceil(RECETA_BASE.fecula * factor / 90)) +
+                        (precios.huevo * RECETA_BASE.huevos * factor) +
+                        (precios.ducales * RECETA_BASE.ducales * factor) +
+                        500
+                    );
+                    
+                    let costoSaborizante = 0;
+                    const saborizanteInfo = SABORIZANTES[sabor];
+                    Object.keys(saborizanteInfo).forEach(ingrediente => {
+                        costoSaborizante += precios[ingrediente] * saborizanteInfo[ingrediente] * factor;
+                    });
+                    
+                    const costoEnvases = totalSabor * (precios.envase8 + precios.etiqueta);
+                    inversionTotal += costoBaseSabor + Math.round(costoSaborizante) + costoEnvases;
+                    ingresosTotal += totalSabor * 8000; // Precio promedio
+                }
+            });
+            
+            // Mostrar resumen
+            document.getElementById('resumen-total-pavê').textContent = `${totalSemanal} unidades`;
+            document.getElementById('resumen-inversion').textContent = `${inversionTotal.toLocaleString()}`;
+            document.getElementById('resumen-ingresos').textContent = `${ingresosTotal.toLocaleString()}`;
+            document.getElementById('resumen-ganancia').textContent = `${(ingresosTotal - inversionTotal).toLocaleString()}`;
+            
+            // Generar lista de compras semanal
+            generarListaComprasSemanal(totalSemanal);
+            
+            // Guardar en localStorage
+            guardarPlanificador();
+        }
+
+        // Generar lista de compras semanal
+        function generarListaComprasSemanal(totalUnidades) {
+            const lista = document.getElementById('lista-compras-semanal');
+            const factor = totalUnidades / 25;
+            
+            const ingredientes = {
+                leche: Math.ceil(RECETA_BASE.leche * factor),
+                crema: Math.ceil(RECETA_BASE.crema * factor),
+                condensada: Math.ceil(RECETA_BASE.condensada * factor),
+                fecula: Math.ceil(RECETA_BASE.fecula * factor),
+                huevos: Math.ceil(RECETA_BASE.huevos * factor),
+                ducales: Math.ceil(RECETA_BASE.ducales * factor)
+            };
+            
+            lista.innerHTML = `
+                <div class="flex justify-between"><span>📦 Leche (bolsas 900ml):</span><strong>${ingredientes.leche}</strong></div>
+                <div class="flex justify-between"><span>🥛 Crema de leche (ml):</span><strong>${ingredientes.crema}</strong></div>
+                <div class="flex justify-between"><span>🍯 Leche condensada (ml):</span><strong>${ingredientes.condensada}</strong></div>
+                <div class="flex justify-between"><span>🌽 Fécula de maíz (g):</span><strong>${ingredientes.fecula}</strong></div>
+                <div class="flex justify-between"><span>🥚 Huevos (yemas):</span><strong>${ingredientes.huevos}</strong></div>
+                <div class="flex justify-between"><span>🍪 Galletas Ducales (paq):</span><strong>${ingredientes.ducales}</strong></div>
+                <div class="flex justify-between"><span>📦 Envases 8oz:</span><strong>${totalUnidades}</strong></div>
+                <div class="text-xs text-gray-600 mt-2">+ Saborizantes según totales por sabor</div>
+            `;
+        }
+
+        // Guardar planificador en localStorage
+        function guardarPlanificador() {
+            const datos = {};
+            document.querySelectorAll('.planificador-input').forEach((input, index) => {
+                if (input.value && input.value !== '0') {
+                    datos[index] = {
+                        sabor: input.dataset.sabor,
+                        dia: input.dataset.dia,
+                        valor: input.value
+                    };
+                }
+            });
+            localStorage.setItem('calculadora_pave_planificador', JSON.stringify(datos));
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarDatos();
+            
+            // Calculadora principal
+            document.getElementById('cantidad8oz').addEventListener('input', calcularIngredientes);
+            document.getElementById('cantidad16oz').addEventListener('input', calcularIngredientes);
+            
+            // Calculadora de costos
+            document.getElementById('sabor-calculo').addEventListener('change', calcularCostos);
+            document.getElementById('calc-8oz').addEventListener('input', calcularCostos);
+            document.getElementById('calc-16oz').addEventListener('input', calcularCostos);
+            
+            // Planificador
+            document.querySelectorAll('.planificador-input').forEach(input => {
+                input.addEventListener('input', calcularPlanificador);
+            });
+            
+            // Inicializar cálculos
+            calcularIngredientes();
+            calcularCostos();
+            calcularPlanificador();
+        });
+    </script>
+</body>
+</html>
